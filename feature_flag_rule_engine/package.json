@@ -1,0 +1,33 @@
+{
+  "name": "feature_flag_rule_engine",
+  "version": "1.0.0",
+  "description": "功能开关规则引擎 - 支持按用户ID白名单、地区、客户端版本、百分比灰度、时间窗口组合判断",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "ts-node test/index.ts",
+    "test:percentage": "ts-node test/PercentageRule.test.ts",
+    "test:version": "ts-node test/ClientVersionRule.test.ts",
+    "test:logic": "ts-node test/LogicalRules.test.ts",
+    "test:basic": "ts-node test/BasicRules.test.ts",
+    "example": "ts-node examples/basic-usage.ts",
+    "verify": "npm run verify:build && npm run verify:run",
+    "verify:build": "tsc --project tsconfig.verify.json",
+    "verify:run": "node dist-verify/verify.js"
+  },
+  "keywords": [
+    "feature-flag",
+    "rule-engine",
+    "feature-toggle",
+    "gray-release",
+    "ab-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}
